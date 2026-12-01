@@ -3,9 +3,10 @@
 Create a Scoreboard Interface to listen to updates from FinishLynx
 
 ## Publish new version
-Edit Cloud Build trigger by updating _FLO_NPM_TOKEN with a valid github personal access token.
-Update version in package.json
-Merge changes to master branch
+1. Update the version in package.json and merge to master.
+2. Push a tag named `v` plus that version, for example `git fetch origin && git tag v0.0.11 origin/master && git push origin v0.0.11`.
+
+The tag runs `.github/workflows/publish.yml`, which builds the package and publishes it to GitHub Packages with the workflow's own `GITHUB_TOKEN`. No npm token or repo secret is involved. The job fails without publishing if the tag doesn't match the version in package.json.
 
 ## Usage Example
 Use "npm run build" to create dist version of example.js
